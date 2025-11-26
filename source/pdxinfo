@@ -1,0 +1,7 @@
+name=Wireworld
+author=crisjr.eng.br
+description=Wireworld simulator for the Playdate
+bundleID=br.eng.crisjr.wireworld
+version=0.0.1
+buildNumber=1
+
