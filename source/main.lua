@@ -3,12 +3,24 @@ import "CoreLibs/graphics"
 import "CoreLibs/sprites"
 import "CoreLibs/timer"
 
-local gfx <const> = playdate.graphics
+import "game_scene"
+import "main_menu_scene"
+
+-- #########
+-- # SETUP #
+-- #########
+
+SCENE = MainMenuScene()
+
+-- ########
+-- # LOOP #
+-- ########
 
 function playdate.update()
-  gfx.drawText("Hello Joe!", 10, 10)
-
-  gfx.sprite.update()
+  SCENE = SCENE.update()
+  SCENE.draw()
+ 
+  playdate.graphics.sprite.update()
   playdate.timer.updateTimers()
 end
 
