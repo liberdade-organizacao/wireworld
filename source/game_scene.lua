@@ -2,7 +2,7 @@ local pd <const> = playdate
 local gfx <const> = playdate.graphics
 
 local SS = 4  -- Sprite Size
-local UT = 5  -- Update Tick
+local UT = 4  -- Update Tick
 
 function GameScene()
   -- ###############
@@ -14,7 +14,7 @@ function GameScene()
   self.width = 400 / SS
   self.height = 240 / SS
   self.wireworld = new_wireworld(self.width, self.height)
-  self.wireworldCoroutine = trigger_wireworld_update(wireworld, UT)
+  self.wireworldCoroutine = trigger_wireworld_update(self.wireworld, UT)
   self.shouldRedraw = false
 
   -- ##################
@@ -105,9 +105,14 @@ function GameScene()
 
       if state == WIREWORLD_STATES.CONDUCTOR then
         gfx.fillRect(SS*x, SS*y, SS, SS)
+      elseif state == WIREWORLD_STATES.HEAD then
+        gfx.setDitherPattern(0.5)
+        gfx.fillRect(SS*x, SS*y, SS, SS)
+        gfx.setDitherPattern(0)
       elseif state == WIREWORLD_STATES.TAIL then
-        gfx.drawPixel(SS*x+1, SS*y)
-        gfx.drawPixel(SS*x,   SS*y+1)
+        gfx.setDitherPattern(0.25)
+        gfx.fillRect(SS*x, SS*y, SS, SS)
+        gfx.setDitherPattern(0)
       end
     end end
   end
