@@ -1,15 +1,16 @@
 local pd <const> = playdate
 local gfx <const> = playdate.graphics
 
-function loadAnimation(imagePath)
-  local imageTable = gfx.imagetable.new(imagePath)
-  return gfx.animation.loop.new(200, imageTable, true)
-end
-
+local SS = 2  -- Sprite Size
 local SPRITE_BY_STATE = { }
 SPRITE_BY_STATE[WIREWORLD_STATES.CONDUCTOR] = gfx.image.new("sprites/conductor")
 SPRITE_BY_STATE[WIREWORLD_STATES.HEAD] = gfx.image.new("sprites/head")
 SPRITE_BY_STATE[WIREWORLD_STATES.TAIL] = gfx.image.new("sprites/tail")
+
+function loadAnimation(imagePath)
+  local imageTable = gfx.imagetable.new(imagePath)
+  return gfx.animation.loop.new(200, imageTable, true)
+end
 
 function GameScene()
   -- ###############
@@ -28,6 +29,14 @@ function GameScene()
   -- ##################
 
   self.update = function()
+    -- READING INPUT
+    if pd.buttonJustPressed(pd.kButtonA) then
+      switch_conductor(self.wireworld, self.cursorX, self.cursorY)
+    end
+    if pd.buttonJustPressed(pd.kButtonB) then
+      switch_electron(self.wireworld, self.cursorX, self.cursorY)
+    end
+
     if pd.buttonIsPressed(pd.kButtonUp) and (self.cursorY > 0) then
       self.cursorY -= 1 
     end
@@ -41,7 +50,8 @@ function GameScene()
       self.cursorX += 1 
     end
 
-    print("cursor [" .. self.cursorX .. ", " .. self.cursorY .. "]")
+    -- EVALUATING STATE
+    -- TODO get next wireworld state if the board hasn't changed
 
     return self
   end
@@ -49,7 +59,7 @@ function GameScene()
   self.draw = function()
     gfx.clear()
     self.drawWireworld()
-    self.cursorAnimation:draw((2*self.cursorX) - 1, (2*self.cursorY) - 1)
+    self.cursorAnimation:draw((SS*self.cursorX) - 1, (SS*self.cursorY) - 1)
   end
 
   -- ###################
@@ -62,7 +72,7 @@ function GameScene()
       local sprite = SPRITE_BY_STATE[state] 
 
       if sprite ~= nil then
-        sprite:draw(2*x, 2*y)
+        sprite:draw(SS*x, SS*y)
       end
     end end
   end

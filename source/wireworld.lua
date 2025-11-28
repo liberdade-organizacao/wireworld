@@ -19,10 +19,49 @@ function new_wireworld(width, height)
   }
 end
 
+function outside_boundaries(wireworld, x, y)
+  return (x < 0) or (y < 0) or (x > wireworld.width) or (y > wireworld.height)
+end
+
 function get_from_wireworld(wireworld, x, y)
-  if (x < 0) or (y < 0) or (x > wireworld.width) or (y > wireworld.height) then
+  if outside_boundaries(wireworld, x, y) then
     return WIREWORLD_STATES.EMPTY
   else
-    return wireworld.board[x * wireworld.width * y]
+    return wireworld.board[x + wireworld.width * y]
   end
 end
+
+function set_in_wireworld(wireworld, x, y, what)
+  wireworld.board[x + wireworld.width * y] = what
+end
+
+function switch_conductor(wireworld, x, y)
+  if outside_boundaries(wireworld, x, y) then
+    return
+  end
+
+  local state = get_from_wireworld(wireworld, x, y)
+  local nextState = WIREWORLD_STATES.EMPTY
+
+  if state == WIREWORLD_STATES.EMPTY then
+    nextState = WIREWORLD_STATES.CONDUCTOR
+  end
+
+  set_in_wireworld(wireworld, x, y, nextState)
+end
+
+function switch_electron(wireworld, x, y)
+  if outside_boundaries(wireworld, x, y) then
+    return
+  end
+
+  local state = get_from_wireworld(wireworld, x, y)
+  local nextState = state
+
+  if state == WIREWORLD_STATES.CONDUCTOR then
+    nextState = WIREWORLD_STATES.HEAD
+  end
+
+  set_in_wireworld(wireworld, x, y, nextState)
+end
+
