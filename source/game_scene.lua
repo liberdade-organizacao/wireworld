@@ -39,15 +39,27 @@ function GameScene()
 
     if pd.buttonIsPressed(pd.kButtonUp) and (self.cursorY > 0) then
       self.cursorY -= 1 
+      if pd.buttonIsPressed(pd.kButtonA) then
+        switch_conductor(self.wireworld, self.cursorX, self.cursorY)
+      end
     end
     if pd.buttonIsPressed(pd.kButtonLeft) and (self.cursorX > 0) then
       self.cursorX -= 1 
+      if pd.buttonIsPressed(pd.kButtonA) then
+        switch_conductor(self.wireworld, self.cursorX, self.cursorY)
+      end
     end
     if pd.buttonIsPressed(pd.kButtonDown) and (self.cursorY < self.height) then
       self.cursorY += 1 
+      if pd.buttonIsPressed(pd.kButtonA) then
+        switch_conductor(self.wireworld, self.cursorX, self.cursorY)
+      end
     end
     if pd.buttonIsPressed(pd.kButtonRight) and (self.cursorX < self.width) then
       self.cursorX += 1 
+      if pd.buttonIsPressed(pd.kButtonA) then
+        switch_conductor(self.wireworld, self.cursorX, self.cursorY)
+      end
     end
 
     -- EVALUATING STATE

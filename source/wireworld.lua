@@ -25,7 +25,7 @@ end
 
 function get_from_wireworld(wireworld, x, y)
   if outside_boundaries(wireworld, x, y) then
-    return WIREWORLD_STATES.EMPTY
+    return nil
   else
     return wireworld.board[x + wireworld.width * y]
   end
