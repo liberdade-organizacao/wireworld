@@ -4,4 +4,5 @@ description=Wireworld simulator for the Playdate
 bundleID=br.eng.crisjr.wireworld
 version=0.0.1
 buildNumber=1
+imagePath=sprites/card
 

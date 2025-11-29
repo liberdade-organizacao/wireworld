@@ -1,7 +1,7 @@
 .PHONY: all
-all: game.pdx
+all: wireworld.pdx
 
-.PHONY: game.pdx
-game.pdx:
-	pdc source game.pdx
+.PHONY: wireworld.pdx
+wireworld.pdx:
+	pdc source wireworld.pdx
 
