@@ -11,9 +11,8 @@ function SaveGameScene(gameScene)
   self.update = function()
     -- handling side-effects
     if self.shouldEdit then
-      -- TODO show keyboard
-      print("would edit")
       self.shouldEdit = false
+      pd.keyboard.show(self.worldTitle)
     elseif self.shouldSave then
       -- TODO save game
       print("would save")
@@ -25,17 +24,21 @@ function SaveGameScene(gameScene)
     end
 
     -- handling input
-    if pd.buttonJustPressed(pd.kButtonA) then
-      return self.options[self.index].callback()
-    elseif pd.buttonJustPressed(pd.kButtonUp) then
-      self.index -= 1
-      if self.index == 0 then
-        self.index = #self.options
-      end
-    elseif pd.buttonJustPressed(pd.kButtonDown) then
-      self.index += 1
-      if self.index > #self.options then
-        self.index = 1
+    if pd.keyboard.isVisible() then
+      self.worldTitle = pd.keyboard.text
+    else
+      if pd.buttonJustPressed(pd.kButtonA) then
+        return self.options[self.index].callback()
+      elseif pd.buttonJustPressed(pd.kButtonUp) then
+        self.index -= 1
+        if self.index == 0 then
+          self.index = #self.options
+        end
+      elseif pd.buttonJustPressed(pd.kButtonDown) then
+        self.index += 1
+        if self.index > #self.options then
+          self.index = 1
+        end
       end
     end
 
