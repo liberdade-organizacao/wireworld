@@ -46,7 +46,7 @@ function MainMenuScene()
       {
         text = "New project",
         callback = function()
-          return GameScene("untitled")
+          return GameScene(nil)
         end
       },
       {
@@ -71,8 +71,17 @@ function MainMenuScene()
         end
       }
     }
+    local files = pd.file.listFiles(".")
 
-    -- TODO list saved projects
+    for i, file in pairs(files) do
+      table.insert(options, {
+        text = file,
+        callback = function()
+          return GameScene(file)
+        end
+      })
+    end
+
 
     return options
   end

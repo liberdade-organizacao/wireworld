@@ -4,7 +4,7 @@ local gfx <const> = playdate.graphics
 local SS = 4  -- Sprite Size
 local UT = 4  -- Update Tick
 
-function GameScene(worldTitle)
+function GameScene(worldFilePath)
   local self = { }
 
   -- ##################
@@ -141,6 +141,14 @@ function GameScene(worldTitle)
     gfx.drawRect(SS*self.cursorX - 1, SS*self.cursorY - 1, 2 + SS, 2 + SS)
   end
 
+  self.loadWireworld = function(filename)
+    if filename == nil then
+      return new_wireworld(self.width, self.height, "untitled")
+    else
+      return json.decodeFile(filename)
+    end
+  end
+
   -- ###############
   -- # CONSTRUCTOR #
   -- ###############
@@ -149,7 +157,7 @@ function GameScene(worldTitle)
   self.cursorY = 0
   self.width = 400 / SS
   self.height = 240 / SS
-  self.wireworld = new_wireworld(self.width, self.height, worldTitle)
+  self.wireworld = self.loadWireworld(worldFilePath)
   self.wireworldCoroutine = trigger_wireworld_update(self.wireworld, UT)
   self.shouldRedraw = false
   self.shouldQuit = false

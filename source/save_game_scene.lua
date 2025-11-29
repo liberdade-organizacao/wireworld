@@ -14,8 +14,7 @@ function SaveGameScene(gameScene)
       self.shouldEdit = false
       pd.keyboard.show(self.worldTitle)
     elseif self.shouldSave then
-      -- TODO save game
-      print("would save")
+      self.saveGame()
       self.gameScene.resetMenu()
       return self.gameScene
     elseif self.shouldCancel then
@@ -47,7 +46,7 @@ function SaveGameScene(gameScene)
 
   self.draw = function()
     gfx.clear()
-    gfx.drawText("*" .. self.worldTitle .. "*", 20, 10)
+    gfx.drawText(self.getWorldTitle(), 20, 10)
     for i, option in pairs(self.options) do
       gfx.drawText(option.text, 20, 10 + 16 * i)
     end
@@ -57,6 +56,20 @@ function SaveGameScene(gameScene)
   -- ###################
   -- # PRIVATE METHODS #
   -- ###################
+  
+  self.getWorldTitle = function()
+    if #self.worldTitle == 0 then
+      return ""
+    else
+      return "*" .. self.worldTitle .. "*"
+    end
+  end
+
+  self.saveGame = function()
+    self.gameScene.wireworld.title = self.worldTitle
+    local cleanWireworld = clean_wireworld(self.gameScene.wireworld)
+    json.encodeToFile(cleanWireworld.title .. ".json", cleanWireworld)
+  end
 
   -- ###############
   -- # CONSTRUCTOR #

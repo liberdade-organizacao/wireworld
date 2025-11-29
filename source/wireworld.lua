@@ -155,3 +155,30 @@ function trigger_wireworld_update(wireworld, update_tick)
   return co
 end
 
+function clean_wireworld(wireworld)
+  local new_board = new_wireworld(wireworld.width, wireworld.height) 
+
+  for i = 0, wireworld.width do for j = 0, wireworld.height do
+   local current_state = get_coerced_from_wireworld(wireworld, i, j) 
+   local next_state = WIREWORLD_STATES.EMPTY
+
+   if current_state == WIREWORLD_STATES.CONDUCTOR then
+     next_state = WIREWORLD_STATES.CONDUCTOR
+   elseif current_state == WIREWORLD_STATES.HEAD then
+     next_state = WIREWORLD_STATES.CONDUCTOR
+   elseif current_state == WIREWORLD_STATES.TAIL then
+     next_state = WIREWORLD_STATES.CONDUCTOR
+   end
+
+   new_board[i + j * wireworld.width] = next_state
+  end end
+
+  return {
+    board = new_board,
+    width = wireworld.width,
+    height = wireworld.height,
+    title = wireworld.title
+  }
+end
+
+
