@@ -4,7 +4,7 @@ local gfx <const> = playdate.graphics
 local SS = 4  -- Sprite Size
 local UT = 4  -- Update Tick
 
-function GameScene()
+function GameScene(worldTitle)
   local self = { }
 
   -- ##################
@@ -19,12 +19,13 @@ function GameScene()
 
     -- HANDLING SIDE-EFFECTS
     if self.shouldQuit then
+      self.shouldQuit = false
       return MainMenuScene()
     end
 
     if self.shouldSave then
-      -- TODO implement saving screen
-      self.shouldSave = true
+      self.shouldSave = false
+      return SaveGameScene(self)
     end
 
     -- READING INPUT
@@ -107,6 +108,13 @@ function GameScene()
     self.shouldSave = true
   end
 
+  self.resetMenu = function()
+    local menu = pd.getSystemMenu()
+    menu:removeAllMenuItems()
+    menu:addMenuItem("Quit", self.quitGame)
+    menu:addMenuItem("Save", self.saveGame)
+  end
+
   -- ###################
   -- # PRIVATE METHODS #
   -- ###################
@@ -141,17 +149,14 @@ function GameScene()
   self.cursorY = 0
   self.width = 400 / SS
   self.height = 240 / SS
-  self.wireworld = new_wireworld(self.width, self.height)
+  self.wireworld = new_wireworld(self.width, self.height, worldTitle)
   self.wireworldCoroutine = trigger_wireworld_update(self.wireworld, UT)
   self.shouldRedraw = false
   self.shouldQuit = false
   self.shouldSave = false
 
   -- setting up menu
-  local menu = pd.getSystemMenu()
-  menu:removeAllMenuItems()
-  menu:addMenuItem("Quit", self.quitGame)
-  menu:addMenuItem("Save", self.saveGame)
+  self.resetMenu()
 
   return self
 end

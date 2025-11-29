@@ -46,7 +46,7 @@ function MainMenuScene()
       {
         text = "New project",
         callback = function()
-          return GameScene()
+          return GameScene("untitled")
         end
       },
       {

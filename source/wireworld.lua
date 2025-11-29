@@ -5,7 +5,7 @@ WIREWORLD_STATES = {
   TAIL = 3
 }
 
-function new_wireworld(width, height)
+function new_wireworld(width, height, title)
   local board = { } 
 
   for i = 0, width do for j = 0, height do
@@ -15,6 +15,7 @@ function new_wireworld(width, height)
   return {
     width = width,
     height = height,
+    title = title,
     board = board
   }
 end
