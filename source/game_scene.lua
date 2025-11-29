@@ -5,25 +5,27 @@ local SS = 4  -- Sprite Size
 local UT = 4  -- Update Tick
 
 function GameScene()
-  -- ###############
-  -- # CONSTRUCTOR #
-  -- ###############
   local self = { }
-  self.cursorX = 0
-  self.cursorY = 0
-  self.width = 400 / SS
-  self.height = 240 / SS
-  self.wireworld = new_wireworld(self.width, self.height)
-  self.wireworldCoroutine = trigger_wireworld_update(self.wireworld, UT)
-  self.shouldRedraw = false
 
   -- ##################
   -- # PUBLIC METHODS #
   -- ##################
 
+  -- SYSTEM CALLBACKS
+
   self.update = function()
     local boardChanged = false
     self.shouldRedraw = false
+
+    -- HANDLING SIDE-EFFECTS
+    if self.shouldQuit then
+      return MainMenuScene()
+    end
+
+    if self.shouldSave then
+      -- TODO implement saving screen
+      self.shouldSave = true
+    end
 
     -- READING INPUT
     if pd.buttonJustPressed(pd.kButtonA) then
@@ -95,6 +97,16 @@ function GameScene()
     end
   end
 
+  -- MENU CALLBACKS
+  
+  self.quitGame = function()
+    self.shouldQuit = true
+  end
+
+  self.saveGame = function()
+    self.shouldSave = true
+  end
+
   -- ###################
   -- # PRIVATE METHODS #
   -- ###################
@@ -120,6 +132,26 @@ function GameScene()
   self.drawCursor = function()
     gfx.drawRect(SS*self.cursorX - 1, SS*self.cursorY - 1, 2 + SS, 2 + SS)
   end
+
+  -- ###############
+  -- # CONSTRUCTOR #
+  -- ###############
+
+  self.cursorX = 0
+  self.cursorY = 0
+  self.width = 400 / SS
+  self.height = 240 / SS
+  self.wireworld = new_wireworld(self.width, self.height)
+  self.wireworldCoroutine = trigger_wireworld_update(self.wireworld, UT)
+  self.shouldRedraw = false
+  self.shouldQuit = false
+  self.shouldSave = false
+
+  -- setting up menu
+  local menu = pd.getSystemMenu()
+  menu:removeAllMenuItems()
+  menu:addMenuItem("Quit", self.quitGame)
+  menu:addMenuItem("Save", self.saveGame)
 
   return self
 end

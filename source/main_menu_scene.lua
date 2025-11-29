@@ -61,7 +61,7 @@ function MainMenuScene()
   end
 
   self.newLoadProjectOptions = function()
-    return {
+    local options = {
       {
         text = "Back",
         callback = function()
@@ -71,6 +71,10 @@ function MainMenuScene()
         end
       }
     }
+
+    -- TODO list saved projects
+
+    return options
   end
 
   -- ###############
