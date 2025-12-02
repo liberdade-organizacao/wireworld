@@ -71,17 +71,19 @@ function MainMenuScene()
         end
       }
     }
-    local files = pd.file.listFiles(".")
 
-    for i, file in pairs(files) do
+    if not pd.file.isdir("./projects") then
+      pd.file.mkdir("./projects")
+    end
+
+    for i, file in pairs(pd.file.listFiles("./projects")) do
       table.insert(options, {
         text = file,
         callback = function()
-          return GameScene(file)
+          return GameScene("./projects/" .. file)
         end
       })
     end
-
 
     return options
   end
@@ -92,6 +94,9 @@ function MainMenuScene()
 
   self.index = 1
   self.options = self.newRootOptions() 
+
+  local menu = pd.getSystemMenu()
+  menu:removeAllMenuItems()
 
   return self
 end

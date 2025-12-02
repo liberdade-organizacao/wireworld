@@ -157,20 +157,16 @@ end
 
 function clean_wireworld(wireworld)
   local new_board = new_wireworld(wireworld.width, wireworld.height) 
+  local next_states = {
+    [WIREWORLD_STATES.EMPTY] = WIREWORLD_STATES.EMPTY,
+    [WIREWORLD_STATES.CONDUCTOR] = WIREWORLD_STATES.CONDUCTOR,
+    [WIREWORLD_STATES.HEAD] = WIREWORLD_STATES.CONDUCTOR,
+    [WIREWORLD_STATES.TAIL] = WIREWORLD_STATES.CONDUCTOR
+  }
 
   for i = 0, wireworld.width do for j = 0, wireworld.height do
    local current_state = get_coerced_from_wireworld(wireworld, i, j) 
-   local next_state = WIREWORLD_STATES.EMPTY
-
-   if current_state == WIREWORLD_STATES.CONDUCTOR then
-     next_state = WIREWORLD_STATES.CONDUCTOR
-   elseif current_state == WIREWORLD_STATES.HEAD then
-     next_state = WIREWORLD_STATES.CONDUCTOR
-   elseif current_state == WIREWORLD_STATES.TAIL then
-     next_state = WIREWORLD_STATES.CONDUCTOR
-   end
-
-   new_board[i + j * wireworld.width] = next_state
+   new_board[i + j * wireworld.width] = next_states[current_state]
   end end
 
   return {

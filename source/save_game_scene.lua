@@ -14,9 +14,12 @@ function SaveGameScene(gameScene)
       self.shouldEdit = false
       pd.keyboard.show(self.worldTitle)
     elseif self.shouldSave then
-      self.saveGame()
-      self.gameScene.resetMenu()
-      return self.gameScene
+      if self.saveGame() then
+        self.gameScene.resetMenu()
+        return self.gameScene
+      else
+        self.shouldSave = false
+      end
     elseif self.shouldCancel then
       self.gameScene.resetMenu()
       return self.gameScene
@@ -50,6 +53,7 @@ function SaveGameScene(gameScene)
     for i, option in pairs(self.options) do
       gfx.drawText(option.text, 20, 10 + 16 * i)
     end
+    gfx.drawText(self.errorMessage, 20, 10 + 16 * (1 + #self.options))
     gfx.drawText("->", 8, 10 + 16 * self.index)
   end
 
@@ -66,9 +70,20 @@ function SaveGameScene(gameScene)
   end
 
   self.saveGame = function()
+    if #self.worldTitle == 0 then
+      self.errorMessage = "Project name can't be empty"
+      return false
+    end
+
+    if not pd.file.isdir("./projects") then
+      pd.file.mkdir("./projects")
+    end
+
     self.gameScene.wireworld.title = self.worldTitle
     local cleanWireworld = clean_wireworld(self.gameScene.wireworld)
-    json.encodeToFile(cleanWireworld.title .. ".json", cleanWireworld)
+    local filename = "./projects/" .. cleanWireworld.title .. ".json"
+    json.encodeToFile(filename, cleanWireworld)
+    return true
   end
 
   -- ###############
@@ -104,6 +119,7 @@ function SaveGameScene(gameScene)
   self.shouldEdit = true
   self.shouldSave = false
   self.shouldCancel = false
+  self.errorMessage = ""
 
   -- setting up menu
   local menu = pd.getSystemMenu()
