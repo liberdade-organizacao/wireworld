@@ -8,7 +8,7 @@ WIREWORLD_STATES = {
 function new_wireworld(width, height, title)
   local board = { } 
 
-  for i = 0, width do for j = 0, height do
+  for i = 0, (width - 1) do for j = 0, (height - 1) do
     board[i + j * width] = WIREWORLD_STATES.EMPTY
   end end
 
@@ -21,7 +21,7 @@ function new_wireworld(width, height, title)
 end
 
 function outside_boundaries(wireworld, x, y)
-  return (x < 0) or (y < 0) or (x > wireworld.width) or (y > wireworld.height)
+  return (x < 0) or (y < 0) or (x >= wireworld.width) or (y >= wireworld.height)
 end
 
 function get_from_wireworld(wireworld, x, y)
@@ -71,10 +71,10 @@ function switch_electron(wireworld, x, y)
 end
 
 function update_wireworld(wireworld)
-  local new_board = new_wireworld(wireworld.width, wireworld.height) 
+  local new_board = new_wireworld(wireworld.width, wireworld.height).board
 
-  for i = 0, wireworld.width do for j = 0, wireworld.height do
-   local current_state = get_coerced_from_wireworld(wireworld, i, j) 
+  for i = 0, (wireworld.width - 1) do for j = 0, (wireworld.height - 1) do
+   local current_state = get_coerced_from_wireworld(wireworld, i, j)
    local next_state = WIREWORLD_STATES.EMPTY
 
    if current_state == WIREWORLD_STATES.CONDUCTOR then
@@ -108,12 +108,12 @@ end
 
 function trigger_wireworld_update(wireworld, update_tick)
   local co = coroutine.create(function()
-    local new_board = new_wireworld(wireworld.width, wireworld.height) 
+    local new_board = new_wireworld(wireworld.width, wireworld.height).board
     local no_steps = wireworld.width * wireworld.height
     local yield_steps = math.floor(no_steps / update_tick)
     local until_yield = yield_steps
 
-    for i = 0, wireworld.width do for j = 0, wireworld.height do
+    for i = 0, (wireworld.width - 1) do for j = 0, (wireworld.height - 1) do
      local current_state = get_coerced_from_wireworld(wireworld, i, j) 
      local next_state = WIREWORLD_STATES.EMPTY
 
@@ -164,7 +164,7 @@ function clean_wireworld(wireworld)
     [WIREWORLD_STATES.TAIL] = WIREWORLD_STATES.CONDUCTOR
   }
 
-  for i = 0, wireworld.width do for j = 0, wireworld.height do
+  for i = 0, (wireworld.width - 1) do for j = 0, (wireworld.height - 1) do
    local current_state = get_coerced_from_wireworld(wireworld, i, j) 
    new_board[i + j * wireworld.width] = next_states[current_state]
   end end

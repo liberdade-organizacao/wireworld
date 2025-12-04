@@ -56,7 +56,7 @@ function GameScene(worldFilePath)
         boardChanged = true
       end
     end
-    if pd.buttonIsPressed(pd.kButtonDown) and (self.cursorY < self.height) then
+    if pd.buttonIsPressed(pd.kButtonDown) and (self.cursorY < (self.height - 1)) then
       self.cursorY += 1 
       self.shouldRedraw = true
       if pd.buttonIsPressed(pd.kButtonA) then
@@ -64,7 +64,7 @@ function GameScene(worldFilePath)
         boardChanged = true
       end
     end
-    if pd.buttonIsPressed(pd.kButtonRight) and (self.cursorX < self.width) then
+    if pd.buttonIsPressed(pd.kButtonRight) and (self.cursorX < (self.width - 1)) then
       self.cursorX += 1 
       self.shouldRedraw = true
       if pd.buttonIsPressed(pd.kButtonA) then
@@ -120,7 +120,7 @@ function GameScene(worldFilePath)
   -- ###################
   
   self.drawWireworld = function()
-    for x = 0, self.width do for y = 0, self.height do
+    for x = 0, (self.width - 1) do for y = 0, (self.height - 1) do
       local state =  get_from_wireworld(self.wireworld, x, y)
 
       if state == WIREWORLD_STATES.CONDUCTOR then
