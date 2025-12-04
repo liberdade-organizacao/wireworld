@@ -11,6 +11,5 @@
 "clean" = "Clean"
 "error_message" = "Project name can't be empty"
 "edit" = "Edit",
-"save" = "Save",
 "cancel" = "Cancel",
 
