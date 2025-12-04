@@ -56,6 +56,14 @@ function MainMenuScene()
           self.options = self.newLoadProjectOptions()
           return self
         end
+      },
+      {
+        text = "Help",
+        callback = function()
+          self.index = 1
+          self.options = self.newHelpOptions()
+          return self
+        end
       }
     }
   end
@@ -86,6 +94,33 @@ function MainMenuScene()
     end
 
     return options
+  end
+
+  self.newHelpOptions = function()
+    local backCallback = function()
+      self.index = 1
+      self.options = self.newRootOptions()
+      return self
+    end
+
+    return {
+      {
+        text = "Back",
+        callback = backCallback
+      },
+      {
+        text = "Press the arrow keys to move the cursor",
+        callback = backCallback
+      },
+      {
+        text = "Press A to add/remove conductors",
+        callback = backCallback
+      },
+      {
+        text = "Press B to create a new electron",
+        callback = backCallback
+      }
+    }
   end
 
   -- ###############
