@@ -108,11 +108,16 @@ function GameScene(worldFilePath)
     self.shouldSave = true
   end
 
+  self.cleanGame = function()
+    self.wireworld = clean_wireworld(self.wireworld)
+  end
+
   self.resetMenu = function()
     local menu = pd.getSystemMenu()
     menu:removeAllMenuItems()
     menu:addMenuItem("Quit", self.quitGame)
     menu:addMenuItem("Save", self.saveGame)
+    menu:addMenuItem("Clean", self.cleanGame)
   end
 
   -- ###################
