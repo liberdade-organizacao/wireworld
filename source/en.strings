@@ -1,0 +1,16 @@
+"welcome" = "*Welcome to Wireworld Simulator*"
+"new_project" = "New Project"
+"load_projects" = "Load Projects"
+"help" = "Help"
+"back" = "Back"
+"help_arrows" = "Press the arrow keys to move the cursor",
+"help_a" = "Press A to add/remove conductors",
+"help_b" = "Press B to create a new electron",
+"quit" = "Quit"
+"save" = "Save"
+"clean" = "Clean"
+"error_message" = "Project name can't be empty"
+"edit" = "Edit",
+"save" = "Save",
+"cancel" = "Cancel",
+

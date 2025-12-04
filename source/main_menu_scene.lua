@@ -28,10 +28,17 @@ function MainMenuScene()
 
   self.draw = function()
     gfx.clear()
-    gfx.drawText("*Welcome to Wireworld Simulator*", 20, 10)
+    gfx.drawLocalizedText("welcome", 20, 10)
 
     for i, option in pairs(self.options) do
-      gfx.drawText(option.text, 20, 10 + 16 * i)
+      local x = 20
+      local y = 10 + (16 * i)
+
+      if option.text ~= nil then
+        gfx.drawText(option.text, x, y)
+      else
+        gfx.drawLocalizedText(option.textKey, x, y)
+      end
     end
 
     gfx.drawText("->", 8, 10 + self.index * 16)
@@ -44,13 +51,13 @@ function MainMenuScene()
   self.newRootOptions = function()
     return {
       {
-        text = "New project",
+        textKey = "new_project",
         callback = function()
           return GameScene(nil)
         end
       },
       {
-        text = "Load projects",
+        textKey = "load_projects",
         callback = function()
           self.index = 1
           self.options = self.newLoadProjectOptions()
@@ -58,7 +65,7 @@ function MainMenuScene()
         end
       },
       {
-        text = "Help",
+        textKey = "help",
         callback = function()
           self.index = 1
           self.options = self.newHelpOptions()
@@ -71,7 +78,7 @@ function MainMenuScene()
   self.newLoadProjectOptions = function()
     local options = {
       {
-        text = "Back",
+        textKey = "back",
         callback = function()
           self.index = 1
           self.options = self.newRootOptions()
@@ -105,19 +112,19 @@ function MainMenuScene()
 
     return {
       {
-        text = "Back",
+        textKey = "back",
         callback = backCallback
       },
       {
-        text = "Press the arrow keys to move the cursor",
+        textKey = "help_arrows",
         callback = backCallback
       },
       {
-        text = "Press A to add/remove conductors",
+        textKey = "help_a",
         callback = backCallback
       },
       {
-        text = "Press B to create a new electron",
+        textKey = "help_b",
         callback = backCallback
       }
     }

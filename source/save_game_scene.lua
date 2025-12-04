@@ -51,7 +51,11 @@ function SaveGameScene(gameScene)
     gfx.clear()
     gfx.drawText(self.getWorldTitle(), 20, 10)
     for i, option in pairs(self.options) do
-      gfx.drawText(option.text, 20, 10 + 16 * i)
+      if option.textKey ~= nil then
+        gfx.drawLocalizedText(option.textKey, 20, 10 + 16 * i)
+      else
+        gfx.drawText(option.text, 20, 10 + 16 * i)
+      end
     end
     gfx.drawText(self.errorMessage, 20, 10 + 16 * (1 + #self.options))
     gfx.drawText("->", 8, 10 + 16 * self.index)
@@ -71,7 +75,7 @@ function SaveGameScene(gameScene)
 
   self.saveGame = function()
     if #self.worldTitle == 0 then
-      self.errorMessage = "Project name can't be empty"
+      self.errorMessage = gfx.getLocalizedText("error_message")
       return false
     end
 
@@ -95,21 +99,21 @@ function SaveGameScene(gameScene)
   self.index = 1
   self.options = {
     {
-      text = "Edit",
+      textKey = "edit",
       callback = function()
         self.shouldEdit = true
         return self
       end
     },
     {
-      text = "Save",
+      textKey = "save",
       callback = function()
         self.shouldSave = true
         return self
       end
     },
     {
-      text = "Cancel",
+      textKey = "cancel",
       callback = function()
         self.shouldCancel = true
         return self

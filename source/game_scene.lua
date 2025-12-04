@@ -115,9 +115,9 @@ function GameScene(worldFilePath)
   self.resetMenu = function()
     local menu = pd.getSystemMenu()
     menu:removeAllMenuItems()
-    menu:addMenuItem("Quit", self.quitGame)
-    menu:addMenuItem("Save", self.saveGame)
-    menu:addMenuItem("Clean", self.cleanGame)
+    menu:addMenuItem(gfx.getLocalizedText("quit"), self.quitGame)
+    menu:addMenuItem(gfx.getLocalizedText("save"), self.saveGame)
+    menu:addMenuItem(gfx.getLocalizedText("clean"), self.cleanGame)
   end
 
   -- ###################
