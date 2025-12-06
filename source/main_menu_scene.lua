@@ -126,6 +126,10 @@ function MainMenuScene()
       {
         textKey = "help_b",
         callback = backCallback
+      },
+      {
+        textKey = "help_crank",
+        callback = backCallback
       }
     }
   end

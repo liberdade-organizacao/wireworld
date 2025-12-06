@@ -3,13 +3,14 @@
 "load_projects" = "Load Projects"
 "help" = "Help"
 "back" = "Back"
-"help_arrows" = "Press the arrow keys to move the cursor",
-"help_a" = "Press A to add/remove conductors",
-"help_b" = "Press B to create a new electron",
+"help_arrows" = "Press the arrow keys to move the cursor"
+"help_a" = "Press A to add/remove conductors"
+"help_b" = "Press B to create a new electron"
+"help_crank" = "Use the crank to set the simulation speed"
 "quit" = "Quit"
 "save" = "Save"
 "clean" = "Clean"
 "error_message" = "Project name can't be empty"
 "edit" = "Edit",
-"cancel" = "Cancel",
+"cancel" = "Cancel"
 
