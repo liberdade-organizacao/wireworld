@@ -4,6 +4,7 @@ import "CoreLibs/sprites"
 import "CoreLibs/timer"
 import "CoreLibs/animation"
 import "CoreLibs/keyboard"
+import "CoreLibs/crank"
 
 import "wireworld"
 import "game_scene"

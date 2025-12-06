@@ -2,7 +2,9 @@ local pd <const> = playdate
 local gfx <const> = playdate.graphics
 
 local SS = 4  -- Sprite Size
-local UT = 4  -- Update Tick
+local MIN_UT = 4
+local MAX_UT = 30
+local TICKS_FOR_REVOLUTION = 4
 
 function GameScene(worldFilePath)
   local self = { }
@@ -73,15 +75,20 @@ function GameScene(worldFilePath)
       end
     end
 
+    local crankTicks = pd.getCrankTicks(TICKS_FOR_REVOLUTION)
+    self.updateTick = self.constraint(MIN_UT, self.updateTick - 3 * crankTicks, MAX_UT)
+
     -- EVALUATING STATE
     if boardChanged then
       coroutine.close(self.wireworldCoroutine)
-      self.wireworldCoroutine = trigger_wireworld_update(self.wireworld, UT)
+      self.wireworldCoroutine = trigger_wireworld_update(self.wireworld, self.updateTick)
     else
-      local running = coroutine.resume(self.wireworldCoroutine)
-      if not running then
-        self.shouldRedraw = true
-        self.wireworldCoroutine = trigger_wireworld_update(self.wireworld, UT)
+      if self.updateTick < MAX_UT then
+        local running = coroutine.resume(self.wireworldCoroutine)
+        if not running then
+          self.shouldRedraw = true
+          self.wireworldCoroutine = trigger_wireworld_update(self.wireworld, self.updateTick)
+        end
       end
     end
 
@@ -154,6 +161,16 @@ function GameScene(worldFilePath)
     end
   end
 
+  self.constraint = function(a, x, b)
+    if x < a then
+      return a
+    elseif x > b then
+      return b
+    else
+      return x
+    end
+  end
+
   -- ###############
   -- # CONSTRUCTOR #
   -- ###############
@@ -163,7 +180,8 @@ function GameScene(worldFilePath)
   self.width = 400 / SS
   self.height = 240 / SS
   self.wireworld = self.loadWireworld(worldFilePath)
-  self.wireworldCoroutine = trigger_wireworld_update(self.wireworld, UT)
+  self.updateTick = 4
+  self.wireworldCoroutine = trigger_wireworld_update(self.wireworld, self.updateTick)
   self.shouldRedraw = false
   self.shouldQuit = false
   self.shouldSave = false
